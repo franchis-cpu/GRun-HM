@@ -28,6 +28,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -86,6 +89,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -144,6 +150,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -202,6 +211,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -260,6 +272,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -318,6 +333,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -376,6 +394,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -434,6 +455,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -492,6 +516,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -550,6 +577,9 @@
       <listEntry value="140">@Strings.Field140</listEntry>   <!-- 140 Average Vertical Speed (/hour) (Last X sec) -->
       <listEntry value="14">@Strings.Field14</listEntry>     <!-- 14 Current Cadence -->
       <listEntry value="33">@Strings.Field33</listEntry>     <!-- 33 Average Cadence -->
+      <listEntry value="21">@Strings.Field21</listEntry>     <!-- 21 Current Power -->
+      <listEntry value="22">@Strings.Field22</listEntry>     <!-- 22 Average Power -->
+      <listEntry value="121">@Strings.Field121</listEntry>   <!-- 121 Max Power -->
       <listEntry value="13">@Strings.Field13</listEntry>     <!-- 13 Calories -->
       <listEntry value="15">@Strings.Field15</listEntry>     <!-- 15 Altitude -->
       <listEntry value="16">@Strings.Field16</listEntry>     <!-- 16 Total Ascent -->
@@ -594,6 +624,14 @@
   
   <setting propertyKey="@Properties.AvgVerticalSpeedTime" title="@Strings.PARAM_AVG_VERTICAL_SPEED_TIME" prompt="@Strings.PARAM_DESC_AVG_VERTICAL_SPEED_TIME">
     <settingConfig type="numeric" min="1" />
+  </setting>
+  
+  <setting propertyKey="@Properties.AntPowerEnabled" title="@Strings.PARAM_ANT_POWER_ENABLED" prompt="@Strings.PARAM_DESC_ANT_POWER_ENABLED">
+    <settingConfig type="boolean" />
+  </setting>
+  
+  <setting propertyKey="@Properties.AntPowerDeviceId" title="@Strings.PARAM_ANT_POWER_DEVICE_ID" prompt="@Strings.PARAM_DESC_ANT_POWER_DEVICE_ID">
+    <settingConfig type="numeric" min="0" max="1048575" />
   </setting>
   
 </settings>

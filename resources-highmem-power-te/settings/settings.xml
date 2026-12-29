@@ -636,4 +636,12 @@
     <settingConfig type="numeric" min="1" />
   </setting>
   
+  <setting propertyKey="@Properties.AntPowerEnabled" title="@Strings.PARAM_ANT_POWER_ENABLED" prompt="@Strings.PARAM_DESC_ANT_POWER_ENABLED">
+    <settingConfig type="boolean" />
+  </setting>
+  
+  <setting propertyKey="@Properties.AntPowerDeviceId" title="@Strings.PARAM_ANT_POWER_DEVICE_ID" prompt="@Strings.PARAM_DESC_ANT_POWER_DEVICE_ID">
+    <settingConfig type="numeric" min="0" max="1048575" />
+  </setting>
+  
 </settings>

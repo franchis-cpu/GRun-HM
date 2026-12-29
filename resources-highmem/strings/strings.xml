@@ -25,4 +25,9 @@
   <string id="PARAM_CADENCE_RANGE">Cadence Range (in revolutions per minute)</string>
   <string id="PARAM_DESC_CADENCE_RANGE">Use to display cadence in color if outside the range</string>
 
+  <string id="PARAM_ANT_POWER_ENABLED">Use ANT+ Power</string>
+  <string id="PARAM_DESC_ANT_POWER_ENABLED">Connect directly to an ANT+ power sensor instead of native watch power</string>
+  <string id="PARAM_ANT_POWER_DEVICE_ID">ANT+ Power Sensor ID</string>
+  <string id="PARAM_DESC_ANT_POWER_DEVICE_ID">Enter your sensor ANT+ ID, or 0 to auto-connect to the nearest sensor</string>
+
 </strings>

@@ -36,6 +36,15 @@ class GRunViewHighMem extends GRunView
   // Lap Average Heart Rate
   protected var lapHRSum = 0;
   protected var lapHRCount = 0;
+
+  // ANT+ Power Sensor
+  protected var antPowerSensor as AntPowerSensor or Null = null;
+  protected var antPowerEnabled = false;
+  protected var antPowerDeviceId = -1;
+  protected var powerFieldRequired = false;
+  protected var antPowerSum = 0;
+  protected var antPowerCount = 0;
+  protected var antPowerMax = 0;
   
   enum {
 /*
@@ -152,6 +161,11 @@ class GRunViewHighMem extends GRunView
       {
         altitudeArrayRequired = true;
       }
+
+      if ( (paramValue == 21 /* OPTION_CURRENT_POWER */) || (paramValue == 22 /* OPTION_AVERAGE_POWER */) || (paramValue == OPTION_MAX_POWER) )
+      {
+        powerFieldRequired = true;
+      }
     }
     
     return paramValue;
@@ -161,6 +175,7 @@ class GRunViewHighMem extends GRunView
   {
     distanceArrayRequired = false;
     altitudeArrayRequired = false;
+    powerFieldRequired = false;
     GRunView.initializeUserData();
     var info = Activity.getActivityInfo();
     
@@ -175,8 +190,8 @@ class GRunViewHighMem extends GRunView
       arrayDistPrecision = getParameter("AvgSpeedTime", 15).toNumber();
       if (oldParam != arrayDistPrecision)
       {
-        distanceArray = new [arrayDistPrecision];
-        currentDistance = info.elapsedDistance == null ? 0 : info.elapsedDistance;
+        distanceArray = new Array<Float>[arrayDistPrecision];
+        currentDistance = info.elapsedDistance == null ? 0.0 : info.elapsedDistance;
         
         for (var i = 0; i < arrayDistPrecision; i++)
         {
@@ -196,8 +211,8 @@ class GRunViewHighMem extends GRunView
       arrayAltPrecision = getParameter("AvgVerticalSpeedTime", 60).toNumber();
       if (oldParam != arrayAltPrecision)
       {
-        altitudeArray = new [arrayAltPrecision];
-        currentAltitude = info.altitude == null ? 0 : info.altitude;
+        altitudeArray = new Array<Float>[arrayAltPrecision];
+        currentAltitude = info.altitude == null ? 0.0 : info.altitude;
         
         for (var i = 0; i < arrayAltPrecision; i++)
         {
@@ -208,6 +223,23 @@ class GRunViewHighMem extends GRunView
     
     targetCadence = getParameter("TargetCadence", 180);
     cadenceRange = getParameter("CadenceRange", 5);
+
+    antPowerEnabled = getParameter("AntPowerEnabled", false);
+    var newAntPowerDeviceId = getParameter("AntPowerDeviceId", 0).toNumber();
+    if (antPowerEnabled && powerFieldRequired && (Toybox has :Ant))
+    {
+      if (antPowerSensor == null || newAntPowerDeviceId != antPowerDeviceId)
+      {
+        releaseAntPowerSensor();
+        antPowerDeviceId = newAntPowerDeviceId;
+        antPowerSensor = new AntPowerSensor(antPowerDeviceId);
+      }
+    }
+    else
+    {
+      releaseAntPowerSensor();
+      antPowerDeviceId = newAntPowerDeviceId;
+    }
     
     // DEBUG
     //System.println("elapsedDistance,OPTION_TIMER_TIME,OPTION_TIMER_TIME,OPTION_ELAPSED_DISTANCE,OPTION_ELAPSED_DISTANCE,OPTION_CURRENT_HEART_RATE,OPTION_CURRENT_HEART_RATE,OPTION_CURRENT_PACE,OPTION_CURRENT_PACE,OPTION_CURRENT_SPEED,OPTION_CURRENT_SPEED,OPTION_AVERAGE_HEART_RATE,OPTION_AVERAGE_HEART_RATE,OPTION_AVERAGE_PACE,OPTION_AVERAGE_PACE,OPTION_AVERAGE_SPEED,OPTION_AVERAGE_SPEED,OPTION_CALORIES,OPTION_CALORIES,OPTION_CURRENT_CADENCE,OPTION_CURRENT_CADENCE,OPTION_ALTITUDE,OPTION_ALTITUDE,OPTION_TOTAL_ASCENT,OPTION_TOTAL_ASCENT,OPTION_TOTAL_DESCENT,OPTION_TOTAL_DESCENT,OPTION_CURRENT_BATTERY,OPTION_CURRENT_BATTERY,OPTION_CURRENT_LOCATION_ACCURACY,OPTION_CURRENT_LOCATION_ACCURACY,OPTION_CURRENT_LOCATION_ACCURACY_AND_BATTERY,OPTION_CURRENT_LOCATION_ACCURACY_AND_BATTERY,OPTION_PREVIOUS_LAP_DISTANCE,OPTION_PREVIOUS_LAP_DISTANCE,OPTION_PREVIOUS_LAP_PACE,OPTION_PREVIOUS_LAP_PACE,OPTION_CURRENT_LAP_TIME,OPTION_CURRENT_LAP_TIME,OPTION_CURRENT_LAP_DISTANCE,OPTION_CURRENT_LAP_DISTANCE,OPTION_CURRENT_LAP_PACE,OPTION_CURRENT_LAP_PACE,OPTION_TRAINING_EFFECT,OPTION_TRAINING_EFFECT,OPTION_PREVIOUS_LAP_TIME,OPTION_PREVIOUS_LAP_TIME,OPTION_ETA_LAP,OPTION_ETA_LAP,OPTION_LAP_COUNT,OPTION_LAP_COUNT,OPTION_AVERAGE_CADENCE,OPTION_AVERAGE_CADENCE,OPTION_TIME_OFFSET,OPTION_TIME_OFFSET,OPTION_ETA_5K,OPTION_ETA_5K,OPTION_ETA_10K,OPTION_ETA_10K,OPTION_ETA_HALF_MARATHON,OPTION_ETA_HALF_MARATHON,OPTION_ETA_MARATHON,OPTION_ETA_MARATHON,OPTION_ETA_50K,,OPTION_ETA_50K,OPTION_ETA_100K,OPTION_ETA_100K,OPTION_REQUIRED_PACE_5K,OPTION_REQUIRED_PACE_5K,OPTION_REQUIRED_PACE_10K,OPTION_REQUIRED_PACE_10K,OPTION_REQUIRED_PACE_HALF_MARATHON,OPTION_REQUIRED_PACE_HALF_MARATHON,OPTION_REQUIRED_PACE_MARATHON,OPTION_REQUIRED_PACE_MARATHON,OPTION_REQUIRED_PACE_50K,OPTION_REQUIRED_PACE_50K,OPTION_REQUIRED_PACE_100K,OPTION_REQUIRED_PACE_100K,OPTION_MAX_POWER,OPTION_MAX_POWER,OPTION_AVERAGE_PACE_CUSTOM,OPTION_AVERAGE_PACE_CUSTOM,OPTION_AVERAGE_SPEED_CUSTOM,OPTION_AVERAGE_SPEED_CUSTOM,OPTION_AVERAGE_VERTICAL_SPEED_MIN,OPTION_AVERAGE_VERTICAL_SPEED_MIN,OPTION_AVERAGE_VERTICAL_SPEED_HOUR,OPTION_AVERAGE_VERTICAL_SPEED_HOUR,OPTION_REQUIRED_SPEED_5K,OPTION_REQUIRED_SPEED_5K,OPTION_REQUIRED_SPEED_10K,OPTION_REQUIRED_SPEED_10K,OPTION_REQUIRED_SPEED_HALF_MARATHON,OPTION_REQUIRED_SPEED_HALF_MARATHON,OPTION_REQUIRED_SPEED_MARATHON,OPTION_REQUIRED_SPEED_MARATHON,OPTION_REQUIRED_SPEED_100K,OPTION_REQUIRED_SPEED_100K,OPTION_REQUIRED_PACE_LAP,OPTION_REQUIRED_PACE_LAP,OPTION_REQUIRED_SPEED_LAP,OPTION_REQUIRED_SPEED_LAP,OPTION_LAP_AVERAGE_HEART_RATE,OPTION_LAP_AVERAGE_HEART_RATE");
@@ -227,9 +259,58 @@ class GRunViewHighMem extends GRunView
     lapHRCount = 0;
   }
 
+
+  function onTimerReset()
+  {
+    antPowerSum = 0;
+    antPowerCount = 0;
+    antPowerMax = 0;
+  }
+
+
+  function releaseAntPowerSensor()
+  {
+    var sensor = antPowerSensor;
+    if (sensor != null)
+    {
+      sensor.release();
+      antPowerSensor = null;
+    }
+  }
+
+
+  function getSettingsView()
+  {
+    if (WatchUi has :Menu2)
+    {
+      return [ new GRunSettingsMenu(), new GRunSettingsDelegate(self) ];
+    }
+    return null;
+  }
+
   
   function computeValue(info, id, value, valueData)
   {
+    var sensor = antPowerSensor;
+    if (antPowerEnabled && sensor != null)
+    {
+      if (value == 21 /* OPTION_CURRENT_POWER */)
+      {
+        var antPower = sensor.getCurrentPower();
+        return antPower != null ? antPower : 0;
+      }
+
+      if (value == 22 /* OPTION_AVERAGE_POWER */)
+      {
+        return antPowerCount > 0 ? round(antPowerSum / antPowerCount.toFloat()) : 0;
+      }
+
+      if (value == OPTION_MAX_POWER)
+      {
+        return antPowerMax;
+      }
+    }
+
     if (value <= 100) { return GRunView.computeValue(info, id, value, valueData); }
     
     /*
@@ -635,6 +716,26 @@ class GRunViewHighMem extends GRunView
     previousTimer = timer;
     currentDistance = info.elapsedDistance;
     currentAltitude = info.altitude;
+
+    var sensor = antPowerSensor;
+    if (sensor != null && info.timerTime != null)
+    {
+      var currentTimer = info.timerTime / 1000.0;
+      if (currentTimer != previousTimer)
+      {
+        var antPower = sensor.getCurrentPower();
+        if (antPower != null)
+        {
+          antPowerSum += antPower;
+          antPowerCount++;
+          if (antPower > antPowerMax)
+          {
+            antPowerMax = antPower;
+          }
+        }
+      }
+    }
+
     GRunView.compute(info);
     
     // DEBUG

@@ -3,4 +3,6 @@
   <property id="AvgVerticalSpeedTime" type="number">60</property>
   <property id="TargetCadence" type="number">180</property>
   <property id="CadenceRange" type="number">5</property>
+  <property id="AntPowerEnabled" type="boolean">false</property>
+  <property id="AntPowerDeviceId" type="number">0</property>
 </properties>

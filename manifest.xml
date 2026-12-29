@@ -149,6 +149,7 @@
       <iq:product id="vivoactive6"/>
     </iq:products>
     <iq:permissions>
+      <iq:uses-permission id="Ant"/>
       <iq:uses-permission id="Positioning"/>
       <iq:uses-permission id="UserProfile"/>
     </iq:permissions>

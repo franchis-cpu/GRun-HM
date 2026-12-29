@@ -52,4 +52,15 @@ class GRunApp extends Application.AppBase
   {
     return [ gRunView ];
   }
+
+  function getSettingsView()
+  {
+    return gRunView.getSettingsView();
+  }
+
+  function onStop(state)
+  {
+    gRunView.releaseAntPowerSensor();
+    AppBase.onStop(state);
+  }
 }
