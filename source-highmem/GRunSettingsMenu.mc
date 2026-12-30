@@ -16,8 +16,8 @@ class GRunSettingsMenu extends WatchUi.Menu2
     }
 
     addItem(new WatchUi.ToggleMenuItem(
-      "ANT+ Power",
-      { :enabled => "ANT+ Sensor", :disabled => "Native Power" },
+      "Power Source",
+      { :enabled => "Ext. ANT+ Sensor", :disabled => "Watch (Native)" },
       :antPowerEnabled,
       enabled,
       null
