@@ -450,7 +450,7 @@ class GRunViewHighMem extends GRunView
     */
     
     // Maximum power recorded during the current activity in Watts (W)
-    if ( (value == OPTION_MAX_POWER) && (info.maxPower != null) )
+    if ( (value == OPTION_MAX_POWER) && (info has :maxPower) && (info.maxPower != null) )
     {
       return info.maxPower;
     }

@@ -518,13 +518,13 @@ class GRunView extends WatchUi.DataField
     }
       
     // Current power in Watts (W)
-    if ( (value == 21 /* OPTION_CURRENT_POWER */) && (info.currentPower != null) )
+    if ( (value == 21 /* OPTION_CURRENT_POWER */) && (info has :currentPower) && (info.currentPower != null) )
     {
       return info.currentPower;
     }
     
     // Average power during the current activity in Watts (W)
-    if ( (value == 22 /* OPTION_AVERAGE_POWER */) && (info.averagePower != null) ) 
+    if ( (value == 22 /* OPTION_AVERAGE_POWER */) && (info has :averagePower) && (info.averagePower != null) ) 
     {
       return info.averagePower;
     }
