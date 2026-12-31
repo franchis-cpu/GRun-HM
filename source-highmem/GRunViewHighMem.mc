@@ -42,6 +42,7 @@ class GRunViewHighMem extends GRunView
   protected var antPowerEnabled = false;
   protected var antPowerDeviceId = -1;
   protected var powerFieldRequired = false;
+  protected var currentAntPower = null;
   protected var antPowerSum = 0;
   protected var antPowerCount = 0;
   protected var antPowerMax = 0;
@@ -270,6 +271,7 @@ class GRunViewHighMem extends GRunView
 
   function releaseAntPowerSensor()
   {
+    currentAntPower = null;
     var sensor = antPowerSensor;
     if (sensor != null)
     {
@@ -279,11 +281,11 @@ class GRunViewHighMem extends GRunView
   }
 
 
-  function getSettingsView()
+  public static function createSettingsView(view)
   {
     if (WatchUi has :Menu2)
     {
-      return [ new GRunSettingsMenu(), new GRunSettingsDelegate(self) ];
+      return [ new GRunSettingsMenu(), new GRunSettingsDelegate(view) ];
     }
     return null;
   }
@@ -296,8 +298,7 @@ class GRunViewHighMem extends GRunView
     {
       if (value == 21 /* OPTION_CURRENT_POWER */)
       {
-        var antPower = sensor.getCurrentPower();
-        return antPower != null ? antPower : 0;
+        return currentAntPower != null ? currentAntPower : 0;
       }
 
       if (value == 22 /* OPTION_AVERAGE_POWER */)
@@ -718,19 +719,20 @@ class GRunViewHighMem extends GRunView
     currentAltitude = info.altitude;
 
     var sensor = antPowerSensor;
+    currentAntPower = (sensor != null) ? sensor.getCurrentPower() : null;
+
     if (sensor != null && info.timerTime != null)
     {
       var currentTimer = info.timerTime / 1000.0;
       if (currentTimer != previousTimer)
       {
-        var antPower = sensor.getCurrentPower();
-        if (antPower != null)
+        if (currentAntPower != null)
         {
-          antPowerSum += antPower;
+          antPowerSum += currentAntPower;
           antPowerCount++;
-          if (antPower > antPowerMax)
+          if (currentAntPower > antPowerMax)
           {
-            antPowerMax = antPower;
+            antPowerMax = currentAntPower;
           }
         }
       }

@@ -18,6 +18,8 @@ class AntPowerSensor
 
   private var channel as Ant.GenericChannel or Null = null;
   private var isClosed as Boolean = false;
+  private var configuredDeviceId as Number = 0;
+  private var lockedDeviceNumber as Number = 0;
 
   private var currentPower as Number or Null = null;
   private var lastEventCount as Number = -1;
@@ -31,10 +33,8 @@ class AntPowerSensor
   }
 
 
-  private function openChannel(antDeviceId as Number) as Void
+  private function buildDeviceConfig(antDeviceId as Number) as Ant.DeviceConfig
   {
-    if (!(Toybox has :Ant)) { return; }
-
     var deviceNumber = 0;
     var transmissionType = 0;
 
@@ -54,6 +54,25 @@ class AntPowerSensor
       }
     }
 
+    return new Ant.DeviceConfig({
+      :deviceNumber => deviceNumber,
+      :deviceType => DEVICE_TYPE,
+      :transmissionType => transmissionType,
+      :messagePeriod => PERIOD,
+      :radioFrequency => RADIO_FREQUENCY,
+      :searchTimeoutLowPriority => 10, // 25 seconds (10 * 2.5s)
+      :searchThreshold => 0
+    });
+  }
+
+
+  private function openChannel(antDeviceId as Number) as Void
+  {
+    if (!(Toybox has :Ant)) { return; }
+
+    configuredDeviceId = antDeviceId;
+    lockedDeviceNumber = 0;
+
     try
     {
       var chanAssign = new Ant.ChannelAssignment(
@@ -62,18 +81,7 @@ class AntPowerSensor
       );
 
       var ch = new Ant.GenericChannel(method(:onMessage), chanAssign);
-
-      var deviceCfg = new Ant.DeviceConfig({
-        :deviceNumber => deviceNumber,
-        :deviceType => DEVICE_TYPE,
-        :transmissionType => transmissionType,
-        :messagePeriod => PERIOD,
-        :radioFrequency => RADIO_FREQUENCY,
-        :searchTimeoutLowPriority => 10, // 25 seconds (10 * 2.5s)
-        :searchThreshold => 0
-      });
-
-      ch.setDeviceConfig(deviceCfg);
+      ch.setDeviceConfig(buildDeviceConfig(antDeviceId));
       ch.open();
       channel = ch;
       isClosed = false;
@@ -92,6 +100,11 @@ class AntPowerSensor
     if (msg.messageId == Ant.MSG_ID_BROADCAST_DATA)
     {
       if (payload.size() < 8) { return; }
+
+      if (configuredDeviceId == 0 && lockedDeviceNumber == 0 && msg.deviceNumber != 0)
+      {
+        lockedDeviceNumber = msg.deviceNumber;
+      }
 
       var pageNumber = payload[0] & 0xFF;
       if (pageNumber == PAGE_STANDARD_POWER)
@@ -133,6 +146,10 @@ class AntPowerSensor
           var ch = channel;
           if (!isClosed && ch != null)
           {
+            if (configuredDeviceId == 0 && lockedDeviceNumber > 0)
+            {
+              ch.setDeviceConfig(buildDeviceConfig(lockedDeviceNumber));
+            }
             ch.open();
           }
         }

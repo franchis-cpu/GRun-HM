@@ -5,13 +5,12 @@ import Toybox.Lang;
 
 class GRunApp extends Application.AppBase
 {
-  protected var gRunView;
+  protected var gRunView = null;
   
   function initialize()
   {
     //System.println("Garmin Forerunner 945 (High Memory)");
     AppBase.initialize();
-    gRunView = new GRunViewHighMem();
   }
     
   
@@ -42,23 +41,24 @@ class GRunApp extends Application.AppBase
   function onSettingsChanged()
   {
     AppBase.onSettingsChanged();
-    gRunView.initializeUserData();
+    if (gRunView != null) { gRunView.initializeUserData(); }
   }
   
 
   function getInitialView()
   {
+    if (gRunView == null) { gRunView = new GRunViewHighMem(); }
     return [ gRunView ];
   }
 
   function getSettingsView()
   {
-    return gRunView.getSettingsView();
+    return GRunViewHighMem.createSettingsView(gRunView);
   }
 
   function onStop(state)
   {
-    gRunView.releaseAntPowerSensor();
+    if (gRunView != null) { gRunView.releaseAntPowerSensor(); }
     AppBase.onStop(state);
   }
 }
